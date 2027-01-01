@@ -8,7 +8,7 @@ This repository is public. Don't add names or email addresses to this file.
 
 ## Before you start
 
-- [ ] The building computer has [Node.js](https://nodejs.org) 22.12 or newer. Check with `node --version`. Node runs the tools that build the app.
+- [ ] The building computer has [Node.js](https://nodejs.org) 24.12 or newer. Check with `node --version`. Node runs the tools that build the app, and the Firebase packages need this version.
 - [ ] That computer has the latest version of this repository, and Claude or Gemini opens in that folder.
 - [ ] The project owner is there with the Google account that will own the Firebase project.
 - [ ] Each person knows which Google account they will sign in with, and is signed in to it on their phone.
