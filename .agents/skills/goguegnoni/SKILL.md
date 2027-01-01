@@ -92,6 +92,15 @@ To plan a sprint, check what is already in the repo, then propose a task for eac
 
 Every change is a small pull request that someone in the other pair reads before it merges. Describe it in plain words, and say how to try it on a phone.
 
+### Reviewing a pull request
+
+Nobody in the family is an expert in Firebase, so every pull request gets two checks before it merges:
+
+- **The other AI reviews the code.** The family is split between Claude and Gemini. Whichever one wrote the code, someone who uses the other one asks it to review the pull request.
+- **A person tries the change.** Follow the steps in the description. For sign-in, try a family account, then one that isn't on the list.
+
+If you wrote the code, say which AI you are in the pull request description, and remind the family to ask the other one for a review. If you are reviewing, check hardest where mistakes are easy to miss: sign-in, `firestore.rules` and `firebase.json`. List the problems in plain words, most important first, and say what you couldn't check.
+
 ## Still open
 
 - **Shared cooking:** how points work when people cook together.
