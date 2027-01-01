@@ -71,7 +71,7 @@ Use these as test cases:
 
 - Sign-in is with Google, limited to the four family accounts. Enforce this in the Firebase security rules, not only in the app.
 - Only the household can see meals and photos.
-- This repository is public. Never commit names, email addresses, meal photos, service account keys or other secrets.
+- This repository is public. Never commit names, email addresses, meal photos, service account keys or other secrets. Personal email addresses in Git commit author details are fine; the family decided this rule covers file contents only.
 - Use the `us-east1` region. Free photo storage is only offered in certain US regions, and the database location can't be changed later.
 - Shrink photos on the phone before uploading them.
 - One family member owns the Firebase project. Ask them before anything that could cost money.

@@ -1,63 +1,54 @@
-# Sprint 1, Step 3: Deploying Goguegnoni
+# Deploying Goguegnoni
 
-These steps are for the **Firebase project owner** to publish the bare app and Firestore rules from their computer.
+These steps are for the **Firebase project owner** to publish the app and the Firestore security rules from their computer. Run them whenever a pull request with app or rules changes has been merged.
 
-> This repository is public. Don't commit names, email addresses, or private keys.
+> This repository is public. Don't commit names, email addresses, or private keys in files.
 
 ## Before you start
 
 Make sure you have:
 
-- [Node.js](https://nodejs.org) 22.12 or newer (check with `node --version`)
+- [Node.js](https://nodejs.org) 24.12 or newer (check with `node --version`). The Firebase packages the app uses need it.
 - Git installed
-- Access to the Google account that owns the Firebase project from Step 1
+- Access to the Google account that owns the Firebase project
 
-## 1. Get the branch on your computer
+## 1. Get the latest code
+
+Everything merged lives on the repository's main branch, `claude/project-thread-n8lpzh`.
 
 If you **don't** have the repository cloned yet:
 
 ```bash
 git clone https://github.com/ngoguened/Goguegnoni.git
 cd Goguegnoni
-git checkout sprint-1-step-2-vite-scaffold
 ```
 
-If you **already** have the repository cloned:
+If you **already** have it cloned:
 
 ```bash
-git fetch origin
-git checkout sprint-1-step-2-vite-scaffold
+git checkout claude/project-thread-n8lpzh
 git pull
 ```
 
 ## 2. Install the app's packages
 
-This downloads React, Vite, and TypeScript into `node_modules/` (which is ignored by Git):
+This downloads React, Vite, TypeScript and Firebase into `node_modules/` (which Git ignores):
 
 ```bash
 npm install
 ```
 
-## 3. Sign in to Firebase and pick your project
+## 3. Sign in to Firebase
 
-1. Sign in with the Google account that owns the Firebase project:
+Sign in with the Google account that owns the Firebase project:
 
-   ```bash
-   npx firebase-tools login
-   ```
+```bash
+npx firebase-tools login
+```
 
-   This opens a browser window to authorize the Firebase CLI on your computer.
+This opens a browser window to authorize the Firebase CLI on your computer. You only need to do it once per computer.
 
-2. Connect this folder to your existing Firebase project from Step 1:
-
-   ```bash
-   npx firebase-tools use --add
-   ```
-
-   - Select your Firebase project from the list.
-   - When asked for an alias, type `default` and press Enter.
-
-   This creates a `.firebaserc` file that remembers your Firebase project ID.
+You don't need to pick a project: the `.firebaserc` file in the repository already points at it.
 
 ## 4. Build and deploy
 
@@ -67,7 +58,7 @@ npm install
    npm run build
    ```
 
-2. Publish both Firebase Hosting (the web app) and the deny-all Firestore rules:
+2. Publish both Firebase Hosting (the web app) and the Firestore security rules:
 
    ```bash
    npx firebase-tools deploy
@@ -75,26 +66,16 @@ npm install
 
 When it finishes, Firebase prints your Hosting URL.
 
-## 5. Try it on all four phones
+## 5. Try it on a phone
 
-Everyone opens the **`firebaseapp.com`** version of the link on their phone:
+Open the **`firebaseapp.com`** version of the link:
 
 ```text
 https://<your-project-id>.firebaseapp.com
 ```
 
-*(Use `.firebaseapp.com` rather than `.web.app` so Google sign-in needs less setup in Step 4.)*
+*(Use `.firebaseapp.com` rather than `.web.app`, because Google sign-in needs less setup on it.)*
 
-You should see **"Goguegnoni"** centered on the screen.
+You should be able to sign in with Google and see "Hi, [your name]".
 
-## 6. Save `.firebaserc` (optional) and merge the PR
-
-If you want future deploys to work without running `use --add` again, commit and push `.firebaserc` to this same branch. The project ID is safe to commit—it's the same public ID shown in your `.firebaseapp.com` URL.
-
-```bash
-git add .firebaserc
-git commit -m "Link Firebase project for Hosting and Firestore deploys"
-git push
-```
-
-Finally, have someone else in the family read **PR #4** on GitHub (checking that there are no names or email addresses) and merge it.
+If the phone still shows the old version, close the app or tab and open it again.
