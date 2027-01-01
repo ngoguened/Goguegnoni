@@ -2,3 +2,7 @@
 # Vite / Node
 node_modules/
 dist/
+
+# Firebase
+.firebase/
+*-debug.log
