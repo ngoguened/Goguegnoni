@@ -66,9 +66,9 @@ You don't need to pick a project: the `.firebaserc` file in the repository alrea
 
 When it finishes, Firebase prints your Hosting URL.
 
-## 5. Try it on a phone
+## 5. Try it on all four phones
 
-Open the **`firebaseapp.com`** version of the link:
+Everyone opens the **`firebaseapp.com`** version of the link on their phone (both Android and iPhone):
 
 ```text
 https://<your-project-id>.firebaseapp.com
@@ -76,6 +76,6 @@ https://<your-project-id>.firebaseapp.com
 
 *(Use `.firebaseapp.com` rather than `.web.app`, because Google sign-in needs less setup on it.)*
 
-You should be able to sign in with Google and see "Hi, [your name]".
+Each person should be able to sign in with Google and see "Hi, [your name]". To test the home screen icon, add it to the home screen from Safari on iPhone (**Share > Add to Home Screen**) or Chrome on Android (**Menu > Add to Home screen**).
 
-If the phone still shows the old version, close the app or tab and open it again.
+If a phone still shows the old version, close the app or tab and open it again (or remove and re-add the home screen icon if the icon changed).
